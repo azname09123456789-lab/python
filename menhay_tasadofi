@@ -1,0 +1,46 @@
+import tkinter
+from tkinter import messagebox as msg
+import random
+
+def tolid_tasodafi ():
+    list1=[]
+    list2=[]
+    hasel1=[]
+    for i in range(5):
+        randomDigit=random.randint(0,9)
+        list1.append(randomDigit)
+        randomDigit2=random.randint(0,9)
+        list2.append(randomDigit2)
+    
+    borrow = 0
+    
+    for i in range(4, -1, -1):
+        t = list1[i] - list2[i] - borrow
+        if t < 0:
+            t = t + 10
+            borrow = 1
+        else:
+            borrow = 0
+         
+
+    addaval1.config(text=str(list1)) 
+    addaval2.config(text=str(list2))  
+    hasel.config(text=str(hasel1)) 
+
+window=tkinter.Tk()
+window.title('تولید تصادفی')
+tkinter.Label(window,text='عدد اول').grid (row=1,column=0)
+addaval1=tkinter.Label(window,text='')
+addaval1.grid (row=1,column=1)
+
+tkinter.Label(window,text='عدد دوم').grid (row=2,column=0)
+addaval2=tkinter.Label(window,text='')
+addaval2.grid (row=2,column=1)
+
+hasel=tkinter.Label(window,text='')
+hasel.grid (row=3,column=1)
+
+btn=tkinter.Button(window,text='تفریق دو عدد 5 رقمی',command=tolid_tasodafi)
+btn.grid(row=0,column=2)
+window.mainloop()
+

@@ -18,11 +18,17 @@ def tolid_tasodafi():
                  
 
 def tolid_otomatik():
-   length= int(tolreshte.get())
-   for j in range(100):
+   list1=[]
+   resultstring=''
+   length= int(tolreshte.get().strip())
+   for j in range(20):
+         place=''
          for i in range(length):
              place1 = random.randint(0, len(reshte) - 1)
              place += reshte[place1]
+         list1.append(place)
+         resultstring+=str(j+1)+':  '+place+'\n'
+   msg.showinfo(title='Result', message=resultstring)
                      
 
 
