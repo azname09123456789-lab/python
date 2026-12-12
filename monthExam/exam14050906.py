@@ -13,10 +13,10 @@ def tolid_tasadofi():
 
     list1 = []
 
-       
+# کد زیر برای دریافت  زقم اول که غیر صفر است میباشد    
     list1.append(random.choice("123456789"))
 
-
+#در فور زیر  زیر رقم اول را حذف کرده و اعداد بعدی را از خود رشته  وارد میکند
     for i in range(tedad - 1):
         list1.append(random.choice(reshte))
 
@@ -24,14 +24,15 @@ def tolid_tasadofi():
   
   
 def tolid_adad():
-  list2 = tolid_tasadofi()
+    list2 = tolid_tasadofi()
+    str1=""
+    for num in list2:
+        str1+=str(num)
+    adadtasadofi.config(text=str1)
 
-  adadlist = "".join(list2)
-  adadtasadofi.config(text=adadlist)
-
-  jam = 0
-  for j in list2:
-    jam += int(j)
+    jam = 0
+    for j in list2:
+        jam += int(j)
     jamadad.config(text=str(jam))
   
 
